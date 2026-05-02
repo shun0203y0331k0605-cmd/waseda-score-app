@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>早稲田 教育 得点調整計算アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>早稲田 教育 得点調整計算アプリ</h1>
+    <div class="subject">
+      <h2>年度設定</h2>
+      <label>
+        学科・専修
+        <select id="departmentSelect">
+          <option value="">選択してください</option>
+          <option value="教育学専攻-教育学専修">教育学専攻-教育学専修</option>
+          <option value="教育学専攻-生涯教育学専修">教育学専攻-生涯教育学専修</option>
+          <option value="教育学専攻-教育心理学専修">教育学専攻-教育心理学専修</option>
+          <option value="初等教育学専攻">初等教育学専攻</option>
+          <option value="国語国文学科">国語国文学科</option>
+          <option value="英語英文学科">英語英文学科</option>
+          <option value="社会科-地理歴史専修">社会科-地理歴史専修</option>
+          <option value="社会科-公共市民学専修">社会科-公共市民学専修</option>
+          <option value="複合文化学科">複合文化学科</option>
+        </select>
+      </label>
+
+
+
+
+      <label>
+        年度
+        <select id="yearSelect">
+          <option value="">選択してください</option>
+          <option value="2014">2014</option>
+          <option value="2015">2015</option>
+          <option value="2016">2016</option>
+          <option value="2017">2017</option>
+          <option value="2018">2018</option>
+          <option value="2019">2019</option>
+          <option value="2020">2020</option>
+          <option value="2021">2021</option>
+          <option value="2022">2022以降（手入力）</option>
+        </select>
+      </label>
+
+      <label>
+        選択科目
+        <select id="selectSubject">
+          <option value="nihonshi">日本史</option>
+          <option value="sekaishi">世界史</option>
+          <option value="seikei">政治経済</option>
+        </select>
+      </label>
+
+      <button type="button" id="loadAverageBtn">平均点を読み込む</button>
+    </div>
+    <p>素点・平均点・配点・倍率を入れると、調整後得点を計算します。</p>
+
+    <div class="subject">
+      <h2>英語</h2>
+      <label>素点 <input type="number" id="raw1" /></label>
+      <label>平均点 <input type="number" id="avg1" /></label>
+      <label>配点 <input type="number" id="full1" value="50" /></label>
+      <label>倍率 <input type="number" id="mult1" value="1" step="0.1" /></label>
+      <p>平均率: <span id="avgRate1">-</span></p>
+      <p>区分: <span id="type1">-</span></p>
+      <p>調整後得点: <span id="result1">-</span></p>
+    </div>
+
+    <div class="subject">
+      <h2>国語</h2>
+      <label>素点 <input type="number" id="raw2" /></label>
+      <label>平均点 <input type="number" id="avg2" /></label>
+      <label>配点 <input type="number" id="full2" value="50" /></label>
+      <label>倍率 <input type="number" id="mult2" value="1" step="0.1" /></label>
+      <p>平均率: <span id="avgRate2">-</span></p>
+      <p>区分: <span id="type2">-</span></p>
+      <p>調整後得点: <span id="result2">-</span></p>
+    </div>
+
+    <div class="subject">
+      <h2>社会</h2>
+      <label>素点 <input type="number" id="raw3" /></label>
+      <label>平均点 <input type="number" id="avg3" /></label>
+      <label>配点 <input type="number" id="full3" value="50" /></label>
+      <label>倍率 <input type="number" id="mult3" value="1" step="0.1" /></label>
+      <p>平均率: <span id="avgRate3">-</span></p>
+      <p>区分: <span id="type3">-</span></p>
+      <p>調整後得点: <span id="result3">-</span></p>
+    </div>
+
+    <button id="calcBtn">計算する</button>
+
+    <div class="total-box">
+      <h2>合計</h2>
+      <div class="total-box">
+        <h2>合計</h2>
+        <p>調整後合計: <span id="totalResult">-</span></p>
+        <p>合格最低点: <span id="passLineDisplay">-</span></p>
+        <p>合格最低点との差: <span id="diffResult">-</span></p>
+        <p>判定: <span id="judgeResult">-</span></p>
+      </div>
+      <p><span id="totalResult">-</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
